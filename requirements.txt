@@ -1,0 +1,9 @@
+fastapi
+uvicorn
+jinja2
+feedparser
+requests
+openai
+python-dotenv
+python-multipart
+openpyxl

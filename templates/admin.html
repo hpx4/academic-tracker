@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - Feature Papers</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 1000px; margin: 0 auto; padding: 20px; }
+        nav a { margin-right: 16px; text-decoration: none; color: #0366d6; }
+        .paper { border-bottom: 1px solid #ddd; padding: 12px 0; }
+        .meta { color: #666; font-size: 0.9em; }
+        button { padding: 6px 12px; cursor: pointer; }
+        .featured { background: #e6f7e6; }
+    </style>
+</head>
+<body>
+    <h1>Admin: Feature Papers</h1>
+    <nav>
+        <a href="/">Latest</a>
+        <a href="/random">Random</a>
+        <a href="/mainstream">Mainstream</a>
+        <a href="/featured">Featured</a>
+        <a href="/search">Search</a>
+        <a href="/admin">Admin</a>
+    </nav>
+    <hr>
+    {% for p in papers %}
+    <div class="paper {% if p.is_featured %}featured{% endif %}">
+        <h3>{{ p.title }}</h3>
+        <div class="meta">{{ p.source }} · {{ p.published_date }}</div>
+        <form method="post" action="/admin/feature/{{ p.id }}" style="margin-top:8px">
+            <button type="submit">
+                {% if p.is_featured %}Unfeature{% else %}Mark as Featured{% endif %}
+            </button>
+        </form>
+    </div>
+    {% else %}
+    <p>No processed papers yet. Run processor.py first.</p>
+    {% endfor %}
+</body>
+</html>

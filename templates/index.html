@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Academic Breakthrough Tracker</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        nav a { margin-right: 16px; text-decoration: none; color: #0366d6; }
+        nav a:hover { text-decoration: underline; }
+        .paper { border-bottom: 1px solid #ddd; padding: 16px 0; }
+        .paper h3 { margin: 0 0 8px 0; }
+        .meta { color: #666; font-size: 0.9em; }
+        .summary { white-space: pre-wrap; }
+        .badge { display: inline-block; background: #ffeeba; color: #856404; padding: 2px 8px; border-radius: 4px; font-size: 0.85em; }
+    </style>
+</head>
+<body>
+    <h1>Academic Breakthrough Tracker</h1>
+    <nav>
+        <a href="/">Latest</a>
+        <a href="/random">Random</a>
+        <a href="/mainstream">Mainstream</a>
+        <a href="/featured">Featured</a>
+        <a href="/search">Search</a>
+    </nav>
+    <hr>
+
+    {% for p in papers %}
+    <div class="paper">
+        <h3>{{ p.title }}</h3>
+        <div class="summary">{{ p.content | safe }}</div>
+        <div class="meta">{{ p.source }} · {{ p.published_date }}</div>
+    </div>
+    {% else %}
+    <p>No data yet.</p>
+    {% endfor %}
+</body>
+</html>

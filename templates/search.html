@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+    <meta charset="UTF-8">
+    <title>Search - Academic Breakthrough Tracker</title>
+    <style>
+        body { font-family: system-ui, sans-serif; max-width: 900px; margin: 0 auto; padding: 20px; line-height: 1.6; }
+        nav a { margin-right: 16px; text-decoration: none; color: #0366d6; }
+        .paper { border-bottom: 1px solid #ddd; padding: 16px 0; }
+        .meta { color: #666; font-size: 0.9em; }
+        .summary { white-space: pre-wrap; }
+        input[type="text"] { padding: 8px; width: 60%; }
+        button { padding: 8px 16px; }
+        .notice { color: #b00; }
+    </style>
+</head>
+<body>
+    <h1>Search Papers</h1>
+    <nav>
+        <a href="/">Latest</a>
+        <a href="/random">Random</a>
+        <a href="/mainstream">Mainstream</a>
+        <a href="/featured">Featured</a>
+        <a href="/search">Search</a>
+    </nav>
+    <hr>
+
+    {% if not unlocked %}
+    <p class="notice">Search mode requires unlocking.</p>
+    <form method="post" action="/unlock">
+        <input type="text" name="code" placeholder="Enter unlock code">
+        <button type="submit">Unlock</button>
+    </form>
+    {% else %}
+    <form method="get" action="/search">
+        <input type="text" name="q" value="{{ q or '' }}" placeholder="Enter keywords">
+        <button type="submit">Search</button>
+    </form>
+
+    {% for p in papers %}
+    <div class="paper">
+        <h3>{{ p.title }}</h3>
+        <div class="summary">{{ p.content | safe }}</div>
+        <div class="meta">{{ p.source }} · {{ p.published_date }}</div>
+    </div>
+    {% else %}
+    {% if q %}<p>No matching papers found.</p>{% endif %}
+    {% endfor %}
+    {% endif %}
+</body>
+</html>
